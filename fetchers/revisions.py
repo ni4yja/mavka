@@ -1,7 +1,9 @@
 import httpx
 from bs4 import BeautifulSoup
+from urllib.parse import urljoin
 
-FEED_URL = "https://revisionsjournal.com/feed"
+BASE_URL = "https://revisionsjournal.com"
+FEED_URL = f"{BASE_URL}/feed"
 
 def fetch_articles():
     headers = {
@@ -22,7 +24,7 @@ def fetch_articles():
         results.append({
             "author": author.get_text(strip=True),
             "title": title.get_text(strip=True),
-            "url": title["href"]
+            "url": urljoin(BASE_URL + "/", title["href"])
         })
 
     return results
